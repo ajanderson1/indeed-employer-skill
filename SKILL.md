@@ -1,6 +1,7 @@
 ---
 name: indeed-employer
-description: Use when working with the Indeed Employer portal through the indeed_* MCP tools (server at indeed-mcp.ajanderson.net) — reading jobs, candidates/applicants, counts, and applicant detail, or extending capability via the GraphQL passthrough. Triggers on phrases like "show me new candidates", "new applicants for job X", "list my Indeed jobs", "candidate detail for <id>", "applicant counts", "draft a reply to a candidate", "Indeed passthrough", "run an Indeed GraphQL operation", "discover/add an Indeed operation", "is my Indeed session alive". Read-first: read recipes and passthrough-discovery are the core. Mutation procedures (status change, reject, shortlist, reply) are documented but take real, hard-to-reverse, server-audited actions on a live account — see references/write-procedures.md before any write.
+description: >
+  Use when working with the Indeed Employer portal through the indeed_* MCP tools (server at indeed-mcp.ajanderson.net) — reading jobs, candidates/applicants, counts, and applicant detail, or extending capability via the GraphQL passthrough. Triggers on phrases like "show me new candidates", "new applicants for job X", "list my Indeed jobs", "candidate detail for <id>", "applicant counts", "draft a reply to a candidate", "Indeed passthrough", "run an Indeed GraphQL operation", "discover/add an Indeed operation", "is my Indeed session alive". Read-first: read recipes and passthrough-discovery are the core. Mutation procedures (status change, reject, shortlist, reply) are documented but take real, hard-to-reverse, server-audited actions on a live account — see references/write-procedures.md before any write.
 ---
 
 # Indeed Employer
