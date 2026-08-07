@@ -52,17 +52,25 @@ Wrap these typed read tools — all read-only, all already catalogued server-sid
 | List my jobs | `indeed_list_jobs(limit, statuses, sort_field, sort_direction)` | `statuses` e.g. `["ACTIVE"]`, `["PAUSED"]`, `["CLOSED"]` |
 | How many jobs | `indeed_count_jobs` | estimated total |
 | One job's fuller record | `indeed_job_detail(job_id)` | paged scan; `job_id` is the **base64 EmployerJob IRI token** (portal URL `selectedJobs` param), NOT `jobData.id` or `legacyId` |
-| List applicants | `indeed_list_candidates(limit, dispositions)` | **returns PII**; `dispositions` e.g. `["INTERVIEWED","OFFER_MADE"]` |
+| List applicants | `indeed_list_candidates(limit, dispositions, job_id)` | **returns PII**; scope with `job_id` from `list_jobs`; `dispositions` e.g. `["INTERVIEWED","OFFER_MADE"]` |
 | Counts by stage / sentiment | `indeed_candidate_counts` | milestone + shortlist counts |
 | Filter facets | `indeed_candidate_filter_options` | locations, milestones, sentiments |
 | One applicant, full record | `indeed_candidate_detail(submission_id)` | **PII**; paged scan; resume *availability*, not content |
 | Notes / rejection comments | `indeed_candidate_notes(submission_id)` | **PII**; paged scan |
 
+### Pipeline brief (default candidate triage)
+
+Once `indeed_session_status` confirms the session is alive, use this complete
+triage path and **stop**: `indeed_whoami` → `indeed_list_jobs` →
+`indeed_list_candidates(job_id=…)`. List results include milestone, interest
+sentiment, resume availability/summary, and phone when available. Call candidate
+detail, notes, or resume tools only when the user explicitly asks for that depth.
+
 Recipe pattern for "show me new candidates for job X":
 1. `indeed_session_status` → confirm alive.
-2. `indeed_list_jobs` → find job X's id/title (confirm with the user which job).
-3. `indeed_list_candidates` (filter by disposition for stage) → list applicants.
-4. For one person: `indeed_candidate_detail(submission_id)` → full record.
+2. `indeed_list_jobs` → find job X; take its `job_id`.
+3. `indeed_list_candidates(job_id=…, dispositions=…)` → list applicants.
+4. Stop unless the user asks for one person's detail, notes, or resume.
 
 **CV download status.** No native CV/PDF download tool is exposed right now. The previous `indeed_download_cv` experiment was removed; the future proxy-download design is parked in issue #29. If the user asks for a CV, explain that this MCP can currently show resume availability from candidate detail, but cannot deliver the PDF yet.
 
