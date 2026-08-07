@@ -10,3 +10,6 @@ sniffed.json
 .env
 .env.*
 *.session
+
+# Worktrees
+.worktrees/
